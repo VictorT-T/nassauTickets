@@ -90,8 +90,9 @@ async function chamarProxima(usuarioId, guiche) {
 
     // 2) Este atendente ainda tem alguém em andamento?
     const [emAndamento] = await conn.query(
-      `SELECT id FROM senhas WHERE atendente_id = ? AND estado IN (?) LIMIT 1`,
-      [usuarioId, ESTADOS_ATIVOS]
+      `SELECT id FROM senhas
+        WHERE atendente_id = ? AND estado IN (?) AND data_emissao = ? LIMIT 1`,
+      [usuarioId, ESTADOS_ATIVOS, dia]
     );
     if (emAndamento.length > 0) {
       throw new ErroNegocio("Finalize a senha atual antes de chamar a próxima.", 409);
@@ -180,9 +181,9 @@ async function senhaAtual(usuarioId) {
   const [linhas] = await pool.query(
     `SELECT id, numero, tipo, sequencia, estado, guiche
        FROM senhas
-      WHERE atendente_id = ? AND estado IN (?)
+      WHERE atendente_id = ? AND estado IN (?) AND data_emissao = ?
       ORDER BY id DESC LIMIT 1`,
-    [usuarioId, ESTADOS_ATIVOS]
+    [usuarioId, ESTADOS_ATIVOS, hojeISO()]
   );
   return { senha: linhas[0] || null };
 }
