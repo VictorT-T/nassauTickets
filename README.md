@@ -116,3 +116,6 @@ O frontend usa `VITE_API_URL` (em `frontend/.env`) apenas se a API não estiver 
 
 ## Licença
 Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
+
+## Demonstração
+Vídeo de funcionamento do sistema: [video-funcionamento.mov](video-funcionamento.mov)
